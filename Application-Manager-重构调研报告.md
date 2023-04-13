@@ -53,8 +53,8 @@
 
 ### 删除功能
 
-1.    app-proxy： 由新的模块负责维护
-2.   mime管理：此功能将移动至[xdg-portal](https://github.com/linuxdeepin/xdg-desktop-portal-dde)进行管理
+1. app-proxy： 由新的模块负责维护
+2. mime管理：此功能将移动至[xdg-portal](https://github.com/linuxdeepin/xdg-desktop-portal-dde)进行管理
 
 ## 更改功能
 
@@ -62,17 +62,17 @@
 
 AM自启动管理,目标用户是launcher和控制中心
 
-AM的自启动管理遵循XDG规范：https://wiki.archlinux.org/title/XDG_Autostart
+AM的自启动管理遵循XDG规范：<https://wiki.archlinux.org/title/XDG_Autostart>
 
 不动系统提供的`/etc/xdg/autostart/`目录，使用用户目录下新建一个同名文件，并且使用`Hidden=true`来覆盖系统目录下的自启动
 
 下面描述下AM在自动启动需要进行的工作：
 
-1.   监听`/etc/xdg/autostart/`目录，如果有变动则拷贝到`～`目录下的`$XDG_CONFIG_HOME/autostart`文件夹，并且询问用户是否开机自启。如果不开机自启动则将`$XDG_CONFIG_HOME/autostart`的同名`.desktop`文件赋予`Hidden=true`属性，覆盖系统自动启动目录
-2.   AM使用DConfig保存一份自动启动名单，如果应用被添加自动启动则在DConfig中保存一份，如果`$XDG_CONFIG_HOME/autostart`下的文件被非AM修改，则AM负责恢复现场
-3.   AM提供希望自启动的应用列表，此列表从`/etc/xdg/autostart`获取。
-4.   AM提供自启动应用列表，此列表从DConfig获取
-5.   AM提供应用设置自启动的接口
+1. 监听`/etc/xdg/autostart/`目录，如果有变动则拷贝到`～`目录下的`$XDG_CONFIG_HOME/autostart`文件夹，并且询问用户是否开机自启。如果不开机自启动则将`$XDG_CONFIG_HOME/autostart`的同名`.desktop`文件赋予`Hidden=true`属性，覆盖系统自动启动目录
+2. AM使用DConfig保存一份自动启动名单，如果应用被添加自动启动则在DConfig中保存一份，如果`$XDG_CONFIG_HOME/autostart`下的文件被非AM修改，则AM负责恢复现场
+3. AM提供希望自启动的应用列表，此列表从`/etc/xdg/autostart`获取。
+4. AM提供自启动应用列表，此列表从DConfig获取
+5. AM提供应用设置自启动的接口
 
 AM提供了对于app自启动的管理，包括添加、删除、查询自启动应用。
 
@@ -115,7 +115,6 @@ AM提供了对于app自启动的管理，包括添加、删除、查询自启动
 
 xdg-open的启动流程是这样的：[dde-open](https://github.com/linuxdeepin/dde-api/blob/master/dde-open/main.go) 是对于xdg-open的一个实现，我们想的是对于AM管理的应用，dde-open会调用AM的dbus接口来启动应用，而对于AM不管理的应用，dde-open按照原有逻辑来启动应用。
 
-
 ### 重构影响范围
 
 已知，AM当初是作为dde-dock和dde-lauuncher的后端设计的，所以在重构AM时候，这两个项目同样需要重构。
@@ -128,8 +127,6 @@ deeping-ground-search对于应用启动的部分也需要做出相应更改
 ### 整体设计
 
 ![调用关系图](./sources/1.png)
-
-
 
 ### 关键技术
 
@@ -168,12 +165,6 @@ deeping-ground-search对于应用启动的部分也需要做出相应更改
 | ()   | struct of { }            | QVariant               |
 | {}   | Dict                     | QMap                   |
 
-
-
-
-
-
-
 ### 第一次会议纪要
 
 讨论了AM是否需要实现一个全局的application管理。通过讨论，确定是应该要做，但不是AM的功能，所以将拆分此功能为一个新的项目
@@ -182,7 +173,7 @@ deeping-ground-search对于应用启动的部分也需要做出相应更改
 
 讨论动态图标支持相关问题，认为AM应该在一定程度支持动态图标，但是这个功能不应该由AM完成
 
-讨论AM是否需要管理mime，认为应当使用使用 https://github.com/linuxdeepin/xdg-desktop-portal-dde  项目完成，而不是AM
+讨论AM是否需要管理mime，认为应当使用使用 <https://github.com/linuxdeepin/xdg-desktop-portal-dde>  项目完成，而不是AM
 
 讨论AM是否需要管理autostart，需要调研systemd相关功能以确定
 
@@ -193,12 +184,6 @@ deeping-ground-search对于应用启动的部分也需要做出相应更改
 讨论AM权限管理机制
 
 讨论AM自启动方案，明确不能违反XDG标准
-
-
-
-
-
-
 
 ## 讨论过程的产物
 
