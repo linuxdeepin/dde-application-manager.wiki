@@ -94,6 +94,19 @@ AM提供了对于app自启动的管理，包括添加、删除、查询自启动
     </method>
 ```
 
+下面是APP添加自启动的工作流程：
+
+```mermaid
+graph
+    A((APP)) --添加自启动--> B["/etc/xdg/autosta/"]
+    B --由AM拷贝到--> C["~/.config/autostart/"]
+    C -->D{由用户判断是\n否允许自启动}
+    D --是--> E["不修改~/.config/autostart/\n的.desktop文件"]
+    D --否--> F["修改~/.config/autostart/\n的.desktop文件\nHidden=true"]
+
+```
+
+
 ### dde-launcher和dde-dock的工作流程
 
 我考虑到，dde-launcher和dde-dock是系统常驻进程，也许他们本来应该是前后端一体的。
@@ -126,11 +139,9 @@ deeping-ground-search对于应用启动的部分也需要做出相应更改
 
 ### 整体设计
 
-![调用关系图](./sources/1.png)
 
 ### 关键技术
 
-关键技术部分需要给出解决方案中技术难度最大、技术含量最高的部分，以类似整体设计的方式，采取动静结合的方式给出关键技术设计与实现。对于性能与稳定性优化方案，需要给出基于数学模型的时间复杂度或者空间复杂度分析。
 
 ## 小结
 
