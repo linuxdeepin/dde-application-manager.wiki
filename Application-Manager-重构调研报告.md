@@ -7,6 +7,7 @@
 | 2023-03-28 | 1.0.0 | 创建，添加方案说明               | xzl01  |
 | 2023-04-03 | 1.0.1 | 添加新的功能需求                 | xzl01  |
 | 2023-04-13 | 1.0.2 | 整理模块，剔除需求，完善功能分析 | xzl01  |
+| 2023-05-5  | 1.0.3 | 拆分模块                         | xzl01  |
 
 ## 目标
 
@@ -43,11 +44,32 @@
 
 #### AM的定位
 
-1. AM是一个用户级的systemd服务
-2. AM在运行时直接对外暴露的接口是DBus接口
-3. AM需要对其暴露的DBus接口提供c/stdc++/qt/go的封装
-4. 负责包括deb应用、appimage、linglong、安卓容器、wine的应用在内的应用的启动。
-5. 维护应用列表，当应用发生变化时，通知dde-launcher和dde-dock更新应用列表
+AM在讨论后决定拆分为三个模块：
+
+ASM（APP start manager）
+AIM（APP install manager）
+APM（APP permission manager）
+
+此三个模块彼此独立，但功能相近，所以建议放在同一仓库维护和版本管理
+
+##### ASM
+
+1. ASM是一个用户级的systemd服务
+2. ASM在运行时直接对外暴露的接口是DBus接口
+3. ASM需要对其暴露的DBus接口提供c/stdc++/qt/go的封装
+4. ASM负责包括deb应用、appimage、linglong、安卓容器、wine的应用在内的应用的启动。
+5. ASM维护应用列表，当应用发生变化时，通知dde-launcher和dde-dock更新应用列表
+
+##### AIM
+
+1. AIM不常驻后台
+2. AIM是一个工具，在安装应用和卸载应用时被调用，对安装和卸载的应用做出相应处理
+3. AIM提供一个对appimage fatpak linglong 和 deb包 的上层支持
+
+##### APM
+
+1. APM管理应用权限
+
 
 - 注： "应用"和"程序"是不同的。AM所管理的应用指的是具有GUI图形界面，可独立启动的程序（可以简单的理解为在`/usr/share/applications`中的应用）。
 
@@ -106,7 +128,6 @@ graph
 
 ```
 
-
 ### dde-launcher和dde-dock的工作流程
 
 我考虑到，dde-launcher和dde-dock是系统常驻进程，也许他们本来应该是前后端一体的。
@@ -139,9 +160,7 @@ deeping-ground-search对于应用启动的部分也需要做出相应更改
 
 ### 整体设计
 
-
 ### 关键技术
-
 
 ## 小结
 
